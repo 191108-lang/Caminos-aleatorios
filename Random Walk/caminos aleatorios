@@ -1,0 +1,52 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parámetros
+n_caminos = 500
+n_pasos = 5
+p = 0.2
+q = 0.8
+
+# Simulación de caminos aleatorios
+caminos = np.zeros((n_caminos, n_pasos + 1))
+
+for i in range(n_caminos):
+    for j in range(1, n_pasos + 1):
+        movimiento = 1 if np.random.random() < p else -1
+        caminos[i, j] = caminos[i, j-1] + movimiento
+
+# Crear gráfica
+plt.figure(figsize=(12, 8))
+
+# Graficar primeros 50 caminos para mejor visualización
+for i in range(min(50, n_caminos)):
+    plt.plot(caminos[i], alpha=0.6, linewidth=0.8)
+
+# Graficar el camino promedio
+camino_promedio = np.mean(caminos, axis=0)
+plt.plot(camino_promedio, color='red', linewidth=3, label='Camino promedio')
+
+# Configurar la gráfica
+plt.title(f'Simulación de {n_caminos} Caminos Aleatorios\n(p={p}, q={q}, {n_pasos} pasos)', fontsize=14)
+plt.xlabel('Número de Pasos', fontsize=12)
+plt.ylabel('Posición', fontsize=12)
+plt.legend()
+plt.grid(True, alpha=0.3)
+
+# Mostrar estadísticas en la gráfica
+pos_final_promedio = np.mean(caminos[:, -1])
+plt.text(0.02, 0.98, f'Posición final promedio: {pos_final_promedio:.2f}', 
+         transform=plt.gca().transAxes, fontsize=10, 
+         bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.8))
+
+# Mostrar gráfica
+plt.tight_layout()
+plt.show()
+
+# Imprimir resumen en consola
+print(f"=== RESUMEN DE SIMULACIÓN ===")
+print(f"Caminos simulados: {n_caminos}")
+print(f"Pasos por camino: {n_pasos}")
+print(f"Probabilidades: p={p}, q={q}")
+print(f"Posición final promedio: {pos_final_promedio:.2f}")
+print(f"Valor esperado teórico: {n_pasos * (p - q):.2f}")
